@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { Roboto_Serif, Nunito } from "next/font/google";
 import "./globals.css";
+import { ThemeProvider } from "@/providers/ThemeProvider"; // Asegúrate de que esta ruta sea correcta
 
-// Configuración de fuentes
+// 1. CONFIGURACIÓN DE FUENTES (Siempre fuera del componente)
 const robotoSerif = Roboto_Serif({
   subsets: ["latin"],
   variable: "--font-roboto",
@@ -15,22 +16,28 @@ const nunito = Nunito({
   display: "swap",
 });
 
+// 2. METADATA (Siempre fuera del componente)
 export const metadata: Metadata = {
-  title: "Startup Software Honduras",
-  description: "Desarrollo de software de alto impacto.",
+  title: "Quantum Solutions | Software Honduras",
+  description: "Desarrollo de software de alto impacto y staff augmentation.",
 };
 
+// 3. COMPONENTE PRINCIPAL
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" className="scroll-smooth">
+    // 'suppressHydrationWarning' es OBLIGATORIO para next-themes para evitar errores de consola
+    <html lang="es" suppressHydrationWarning className="scroll-smooth">
       <body
-        className={`${robotoSerif.variable} ${nunito.variable} antialiased bg-brand-violet text-white overflow-x-hidden`}
+        className={`${robotoSerif.variable} ${nunito.variable} antialiased overflow-x-hidden`}
       >
-        {children}
+        {/* 4. EL PROVIDER ENVUELVE TODO EL CONTENIDO */}
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );

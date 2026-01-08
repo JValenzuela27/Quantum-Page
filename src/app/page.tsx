@@ -7,7 +7,7 @@ import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
-    <main className="bg-brand-violet min-h-screen overflow-x-hidden relative selection:bg-brand-cyan selection:text-brand-violet">
+    <main className="min-h-screen overflow-x-hidden relative selection:bg-brand-cyan selection:text-brand-violet">
       {/* 1. Navegación */}
       <Navbar />
 

@@ -4,103 +4,108 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Menu, X } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { ThemeToggle } from "./ThemeToggle";
 
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
 
-    const toggleMenu = () => setIsOpen(!isOpen);
-
-    const navLinks = [
-        { name: "Inicio", href: "#inicio" },
-        { name: "Servicios", href: "#servicios" },
-        { name: "Nosotros", href: "#nosotros" },
-    ];
+    // NOTA: He quitado la lógica del scroll momentáneamente.
+    // Ahora el fondo será SIEMPRE visible para verificar que el cambio de color funciona.
 
     return (
-        <nav className="fixed top-0 w-full z-50 bg-brand-violet/60 backdrop-blur-lg border-b border-white/10">
+        <nav className="fixed top-0 w-full z-50 border-b transition-colors duration-300 
+      bg-white border-gray-200 
+      dark:bg-brand-violet dark:border-white/10"
+        >
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex items-center justify-between h-20">
-                    {/* Logo */}
+
+                    {/* LOGO */}
                     <Link href="/" className="flex-shrink-0 flex items-center gap-2">
                         <div className="relative h-10 w-10">
-                            {/* Asegúrate de que tu logo.png esté en la carpeta /public */}
-                            <Image
-                                src="/Logo-Quantum.png"
-                                alt="Quantum Solutions Logo"
-                                fill
-                                className="object-contain"
-                                priority
-                            />
+                            <Image src="/Logo-Quantum.png" alt="Quantum Logo" fill className="object-contain" priority />
                         </div>
-                        <span className="font-serif text-xl font-bold text-white hidden sm:block">
+                        {/* El texto cambia: Morado en claro, Blanco en oscuro */}
+                        <span className="font-serif text-xl font-bold transition-colors text-brand-violet dark:text-white hidden sm:block">
                             Quantum Solutions
                         </span>
                     </Link>
 
-                    {/* Desktop Menu */}
+                    {/* MENU ESCRITORIO */}
                     <div className="hidden md:block">
-                        <div className="ml-10 flex items-baseline space-x-8 font-sans">
-                            {navLinks.map((link) => (
+                        <div className="ml-10 flex items-center space-x-6 font-sans">
+                            {[
+                                { name: "Inicio", href: "#inicio" },
+                                { name: "Servicios", href: "#servicios" },
+                                { name: "Nosotros", href: "#nosotros" }
+                            ].map((link) => (
                                 <Link
                                     key={link.name}
                                     href={link.href}
-                                    className="text-gray-300 hover:text-brand-cyan transition-colors duration-300 px-3 py-2 rounded-md text-sm font-medium"
+                                    className="text-sm font-bold transition-colors duration-300 
+                    text-gray-600 hover:text-brand-cyan 
+                    dark:text-gray-200 dark:hover:text-brand-cyan"
                                 >
                                     {link.name}
                                 </Link>
                             ))}
-                            {/* Botón CTA en el menú */}
+
+                            <div className="ml-2 pl-4 border-l border-gray-300 dark:border-white/20">
+                                <ThemeToggle />
+                            </div>
+
                             <Link
                                 href="#contacto"
-                                className="bg-brand-cyan text-brand-violet hover:bg-brand-cyan/90 transition-all duration-300 px-4 py-2 rounded-full text-sm font-bold"
+                                className="ml-4 px-5 py-2.5 rounded-full text-sm font-bold transition-all shadow-md 
+                  bg-brand-cyan text-white hover:bg-brand-cyan/90 
+                  dark:text-brand-violet"
                             >
                                 Cotizar Proyecto
                             </Link>
                         </div>
                     </div>
 
-                    {/* Mobile menu button */}
-                    <div className="md:hidden">
+                    {/* BOTÓN MOVIL */}
+                    <div className="md:hidden flex items-center gap-4">
+                        <ThemeToggle />
                         <button
-                            onClick={toggleMenu}
-                            className="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-brand-blue/50 focus:outline-none transition duration-150 ease-in-out"
+                            onClick={() => setIsOpen(!isOpen)}
+                            className="p-2 rounded-md transition-colors 
+                text-brand-violet hover:bg-gray-100 
+                dark:text-white dark:hover:bg-white/10"
                         >
-                            <span className="sr-only">Open main menu</span>
                             {isOpen ? <X size={24} /> : <Menu size={24} />}
                         </button>
                     </div>
                 </div>
             </div>
 
-            {/* Mobile Menu (Framer Motion animation) */}
+            {/* MENU MOVIL */}
             <AnimatePresence>
                 {isOpen && (
                     <motion.div
                         initial={{ opacity: 0, y: -20 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -20 }}
-                        transition={{ duration: 0.3 }}
-                        className="md:hidden absolute w-full bg-brand-violet/95 backdrop-blur-xl border-b border-white/10"
+                        className="md:hidden absolute w-full shadow-xl border-b 
+              bg-white border-gray-200 
+              dark:bg-brand-violet dark:border-white/10"
                     >
-                        <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3 font-sans">
-                            {navLinks.map((link) => (
+                        <div className="px-4 pb-6 pt-2 space-y-2">
+                            {/* Enlaces Móviles */}
+                            {["Inicio", "Servicios", "Nosotros"].map((item) => (
                                 <Link
-                                    key={link.name}
-                                    href={link.href}
+                                    key={item}
+                                    href={`#${item.toLowerCase()}`}
                                     onClick={() => setIsOpen(false)}
-                                    className="text-gray-300 hover:bg-brand-blue/30 hover:text-brand-cyan block px-3 py-2 rounded-md text-base font-medium transition duration-150 ease-in-out"
+                                    className="block px-3 py-3 rounded-md text-base font-bold 
+                    text-gray-800 hover:bg-gray-100 
+                    dark:text-white dark:hover:bg-white/10"
                                 >
-                                    {link.name}
+                                    {item}
                                 </Link>
                             ))}
-                            <Link
-                                href="#contacto"
-                                onClick={() => setIsOpen(false)}
-                                className="w-full mt-4 text-center bg-brand-cyan text-brand-violet hover:bg-brand-cyan/90 block px-3 py-3 rounded-full text-base font-bold transition duration-150 ease-in-out"
-                            >
-                                Cotizar Proyecto
-                            </Link>
                         </div>
                     </motion.div>
                 )}

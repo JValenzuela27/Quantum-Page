@@ -3,26 +3,24 @@
 import { Code, Smartphone, Users, ArrowUpRight } from "lucide-react";
 import { motion, Variants } from "framer-motion";
 
-// Definimos los datos de los servicios aquí para mantener el código limpio
 const services = [
     {
         title: "Desarrollo Web & SaaS",
-        description: "Creamos aplicaciones web escalables, plataformas SaaS y sitios corporativos de alto rendimiento utilizando Next.js y arquitectura en la nube.",
+        description: "Creamos aplicaciones web escalables, plataformas SaaS y sitios corporativos de alto rendimiento.",
         icon: <Code className="w-10 h-10 text-brand-cyan" />,
     },
     {
         title: "Desarrollo Móvil",
-        description: "Apps nativas y multiplataforma (iOS/Android) que ofrecen experiencias de usuario fluidas. React Native y Flutter.",
+        description: "Apps nativas y multiplataforma (iOS/Android) con React Native y Flutter.",
         icon: <Smartphone className="w-10 h-10 text-brand-purple" />,
     },
     {
         title: "Staff Augmentation",
-        description: "Extendemos tu equipo de ingeniería con talento hondureño bilingüe (CST Zone). Desarrolladores Senior y QA listos para integrarse.",
-        icon: <Users className="w-10 h-10 text-white" />,
+        description: "Extendemos tu equipo de ingeniería con talento hondureño bilingüe (CST Zone).",
+        icon: <Users className="w-10 h-10 text-brand-blue dark:text-white" />, // Icono oscuro en Light, blanco en Dark
     },
 ];
 
-// Animaciones
 const containerVariants: Variants = {
     hidden: { opacity: 0 },
     visible: {
@@ -42,13 +40,11 @@ const cardVariants: Variants = {
 
 const Services = () => {
     return (
-        <section id="servicios" className="py-24 relative bg-brand-violet overflow-hidden">
-            {/* Fondo decorativo sutil */}
-            <div className="absolute top-0 right-0 w-1/3 h-1/3 bg-brand-blue/20 blur-[100px] rounded-full pointer-events-none" />
+        // Fondo transparente para heredar el color del body
+        <section id="servicios" className="py-24 relative overflow-hidden">
 
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
-                {/* Encabezado de la sección */}
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
@@ -56,15 +52,15 @@ const Services = () => {
                     transition={{ duration: 0.6 }}
                     className="text-center mb-16"
                 >
-                    <h2 className="font-serif text-3xl md:text-5xl font-bold text-white mb-4">
+                    {/* Título adaptable */}
+                    <h2 className="font-serif text-3xl md:text-5xl font-bold mb-4 text-brand-violet dark:text-white transition-colors">
                         Soluciones Tecnológicas
                     </h2>
-                    <p className="text-gray-300 text-lg max-w-2xl mx-auto font-sans">
+                    <p className="text-lg max-w-2xl mx-auto font-sans text-gray-600 dark:text-gray-300 transition-colors">
                         Impulsamos tu negocio con código limpio, arquitectura moderna y estrategias digitales a medida.
                     </p>
                 </motion.div>
 
-                {/* Grid de Servicios */}
                 <motion.div
                     variants={containerVariants}
                     initial="hidden"
@@ -77,22 +73,23 @@ const Services = () => {
                             key={index}
                             variants={cardVariants}
                             whileHover={{ y: -10 }}
-                            className="group relative p-8 rounded-2xl bg-white/5 border border-white/10 hover:border-brand-cyan/50 hover:bg-white/10 transition-all duration-300 flex flex-col h-full"
+                            // TARJETAS: Blancas con borde en Light | Translúcidas en Dark
+                            className="group relative p-8 rounded-2xl transition-all duration-300 flex flex-col h-full
+                bg-white border border-gray-200 shadow-xl
+                dark:bg-white/5 dark:border-white/10 dark:shadow-none"
                         >
-                            {/* Icono con fondo brillante */}
-                            <div className="mb-6 p-4 bg-brand-blue/30 rounded-xl w-fit group-hover:bg-brand-cyan/20 transition-colors">
+                            <div className="mb-6 p-4 rounded-xl w-fit transition-colors bg-brand-blue/10 dark:bg-brand-blue/30 group-hover:bg-brand-cyan/20">
                                 {service.icon}
                             </div>
 
-                            <h3 className="font-serif text-2xl font-bold text-white mb-3 group-hover:text-brand-cyan transition-colors">
+                            <h3 className="font-serif text-2xl font-bold mb-3 transition-colors text-brand-violet dark:text-white group-hover:text-brand-cyan">
                                 {service.title}
                             </h3>
 
-                            <p className="font-sans text-gray-400 mb-6 flex-grow leading-relaxed">
+                            <p className="font-sans mb-6 flex-grow leading-relaxed text-gray-600 dark:text-gray-400">
                                 {service.description}
                             </p>
 
-                            {/* Link simulado "Saber más" */}
                             <div className="flex items-center text-sm font-bold text-brand-cyan opacity-0 -translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">
                                 Saber más <ArrowUpRight className="ml-2 w-4 h-4" />
                             </div>

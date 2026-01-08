@@ -1,19 +1,32 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
-  /* Definimos tus variables de color directamente en el tema */
+  /* Tus colores personalizados */
   --color-brand-blue: #2A2F92;
   --color-brand-violet: #250674;
   --color-brand-purple: #8C06E5;
   --color-brand-cyan: #01BAED;
 
-  /* Vinculamos las fuentes */
+  /* Tus fuentes */
   --font-serif: var(--font-roboto);
   --font-sans: var(--font-nunito);
 }
 
-/* Estilos base */
+/* Configuración de Modo Oscuro/Claro */
+:root {
+  --bg-page: #F8FAFC;
+  --text-main: #1E1B4B;
+}
+
+.dark {
+  --bg-page: #250674;
+  --text-main: #FFFFFF;
+}
+
 body {
-  background-color: var(--color-brand-violet);
-  color: white;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  transition: background-color 0.3s ease, color 0.3s ease;
 }

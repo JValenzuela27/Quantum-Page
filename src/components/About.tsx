@@ -1,115 +1,112 @@
 "use client";
 
-import { Globe, Clock, Zap } from "lucide-react";
-import { motion, Variants } from "framer-motion";
-import { useLanguage } from "@/context/LanguageContext"; // <--- Importar
-
-const containerVariants: Variants = {
-    hidden: { opacity: 0 },
-    visible: {
-        opacity: 1,
-        transition: { staggerChildren: 0.2 },
-    },
-};
-
-const itemVariants: Variants = {
-    hidden: { opacity: 0, x: -50 },
-    visible: {
-        opacity: 1,
-        x: 0,
-        transition: { type: "spring", stiffness: 50 }
-    },
-};
+import { motion } from "framer-motion";
+import { useLanguage } from "@/context/LanguageContext";
+import { Clock, Globe, Zap, CheckCircle2 } from "lucide-react";
 
 const About = () => {
-    const { t } = useLanguage(); // <--- Hook
+    const { t } = useLanguage();
 
-    const featureIcons = [
-        <Clock key="clock" className="w-6 h-6 text-brand-cyan" />,
-        <Globe key="globe" className="w-6 h-6 text-brand-purple" />,
-        <Zap key="zap" className="w-6 h-6 text-yellow-500" />,
+    const features = [
+        { icon: <Clock className="w-6 h-6" />, text: t.about.features.timezone },
+        { icon: <Globe className="w-6 h-6" />, text: t.about.features.bilingual },
+        { icon: <Zap className="w-6 h-6" />, text: t.about.features.agile },
     ];
 
     return (
-        <section id="nosotros" className="py-24 relative overflow-hidden">
+        // 1. CAMBIO DE COLOR DE FONDO:
+        // Usamos 'dark:bg-gray-900' en lugar de 'dark:bg-black' para un tono más suave y profesional.
+        <section id="nosotros" className="py-24 bg-gray-50 dark:bg-gray-900 transition-colors overflow-hidden">
 
-            <div className="absolute inset-0 transform origin-bottom-left skew-y-3 bg-brand-blue/5 dark:bg-white/5 pointer-events-none" />
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
 
+                    {/* --- COLUMNA IZQUIERDA: TEXTO --- */}
                     <motion.div
-                        variants={containerVariants}
-                        initial="hidden"
-                        whileInView="visible"
-                        viewport={{ once: true }}
-                    >
-                        <motion.div variants={itemVariants} className="inline-block px-4 py-2 rounded-full mb-6 border bg-brand-blue/10 border-brand-blue/20 dark:bg-brand-blue/30 dark:border-brand-cyan/30">
-                            <span className="font-bold text-sm tracking-wider uppercase text-brand-blue dark:text-brand-cyan">
-                                {t.about.badge}
-                            </span>
-                        </motion.div>
-
-                        <motion.h2 variants={itemVariants} className="font-serif text-3xl md:text-5xl font-bold mb-6 leading-tight text-brand-violet dark:text-white transition-colors">
-                            {t.about.title} <span className="text-brand-purple">{t.about.titleHighlight}</span>.
-                        </motion.h2>
-
-                        <motion.p variants={itemVariants} className="font-sans text-lg mb-8 leading-relaxed text-gray-600 dark:text-gray-300 transition-colors">
-                            {t.about.description}
-                        </motion.p>
-
-                        <motion.div variants={itemVariants} className="space-y-4">
-                            {t.about.features.map((item, idx) => (
-                                <div key={idx} className="flex items-center gap-4">
-                                    <div className="p-2 rounded-lg bg-brand-violet/5 dark:bg-white/10 transition-colors">
-                                        {featureIcons[idx]}
-                                    </div>
-                                    <span className="font-medium text-brand-violet dark:text-white transition-colors">{item}</span>
-                                </div>
-                            ))}
-                        </motion.div>
-                    </motion.div>
-
-                    {/* Columna Derecha */}
-                    <motion.div
-                        initial={{ opacity: 0, x: 50 }}
+                        initial={{ opacity: 0, x: -50 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.8 }}
-                        className="relative"
                     >
-                        <div className="relative rounded-2xl overflow-hidden aspect-square sm:aspect-video lg:aspect-square flex items-center justify-center group
-              bg-white border border-gray-200 shadow-2xl
-              dark:bg-brand-blue/20 dark:border-white/10 dark:shadow-none transition-all"
-                        >
-                            <div className="absolute inset-0 opacity-80 transition-opacity duration-500 
-                bg-gradient-to-br from-gray-100 via-white to-gray-100
-                dark:from-brand-blue dark:via-brand-violet dark:to-brand-purple dark:opacity-60"
-                            />
-
-                            <div className="text-center p-8 relative z-10">
-                                <Globe className="w-24 h-24 mx-auto mb-4 text-brand-violet/20 dark:text-white/20 transition-colors" />
-                                <h3 className="text-2xl font-bold text-brand-violet dark:text-white transition-colors">Honduras <span className="text-brand-cyan">{t.about.imageCard.hub}</span></h3>
-                                <p className="mt-2 text-gray-500 dark:text-white/60 transition-colors">{t.about.imageCard.connect}</p>
-                            </div>
-
-                            <motion.div
-                                whileHover={{ scale: 1.05 }}
-                                className="absolute -bottom-6 -left-6 p-4 rounded-xl z-20 hidden sm:block
-                  bg-white shadow-[0_8px_30px_rgb(0,0,0,0.12)] border border-gray-100
-                  dark:bg-white dark:shadow-xl dark:border-none"
-                            >
-                                <div className="flex items-center gap-3">
-                                    <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse" />
-                                    <div>
-                                        <p className="text-brand-violet font-bold text-sm">{t.about.imageCard.available}</p>
-                                        <p className="text-gray-500 text-xs">CST Timezone (GMT-6)</p>
-                                    </div>
-                                </div>
-                            </motion.div>
+                        <div className="inline-block px-4 py-2 rounded-full mb-6 bg-brand-violet/10 dark:bg-white/10">
+                            <span className="text-sm font-bold uppercase tracking-wider text-brand-violet dark:text-brand-cyan">
+                                {t.about.badge}
+                            </span>
                         </div>
 
-                        <div className="absolute -top-10 -right-10 w-24 h-24 rounded-full blur-2xl -z-10 bg-brand-cyan/20 dark:bg-brand-cyan/20" />
+                        <h2 className="font-serif text-4xl md:text-5xl font-bold mb-8 text-brand-violet dark:text-white leading-tight">
+                            {t.about.title}
+                        </h2>
+
+                        <p className="text-lg mb-10 leading-relaxed font-sans text-gray-600 dark:text-gray-300">
+                            {t.about.subtitle}
+                        </p>
+
+                        {/* 2. CORRECCIÓN DE ALINEACIÓN DE ÍCONOS Y TEXTO */}
+                        <div className="space-y-6">
+                            {features.map((feature, index) => (
+                                <motion.div
+                                    key={index}
+                                    initial={{ opacity: 0, y: 20 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    viewport={{ once: true }}
+                                    transition={{ delay: index * 0.2, duration: 0.5 }}
+                                    // 'flex' pone los elementos uno al lado del otro.
+                                    // 'items-center' los centra verticalmente.
+                                    // 'gap-4' añade espacio entre el icono y el texto.
+                                    className="flex items-center gap-4 group"
+                                >
+                                    {/* Icono en su caja */}
+                                    <div className="p-3 rounded-lg shrink-0 transition-colors bg-brand-cyan/10 text-brand-cyan dark:bg-brand-cyan/20">
+                                        {feature.icon}
+                                    </div>
+                                    {/* Texto a la derecha, centrado por el padre flex */}
+                                    <p className="text-lg font-medium text-gray-700 dark:text-gray-200 group-hover:text-brand-violet dark:group-hover:text-brand-cyan transition-colors mb-0">
+                                        {feature.text}
+                                    </p>
+                                </motion.div>
+                            ))}
+                        </div>
+                    </motion.div>
+
+                    {/* --- COLUMNA DERECHA: TARJETA HUB (Sin cambios, ya estaba bien) --- */}
+                    <motion.div
+                        initial={{ opacity: 0, scale: 0.95 }}
+                        whileInView={{ opacity: 1, scale: 1 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.8, type: "spring" }}
+                        className="relative h-full min-h-[550px] w-full rounded-[2.5rem] overflow-hidden shadow-2xl"
+                    >
+                        <div className="absolute inset-0 bg-gradient-to-br from-brand-violet to-brand-purple z-0" />
+                        <div className="absolute inset-0 opacity-30 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-white/20 via-transparent to-transparent z-0" />
+
+                        <div className="relative z-10 h-full flex flex-col items-center justify-center text-center p-12 text-white">
+                            <div className="mb-8 p-6 rounded-full bg-white/10 backdrop-blur-md shadow-inner border border-white/20">
+                                <Globe className="w-20 h-20 text-brand-cyan animate-pulse-slow" />
+                            </div>
+                            <h3 className="font-serif text-4xl font-bold mb-4">
+                                {t.about.hubTitle} <span className="text-brand-cyan">.</span>
+                            </h3>
+                            <p className="text-xl text-white/90 font-medium tracking-wide">
+                                {t.about.hubSubtitle}
+                            </p>
+                        </div>
+
+                        <div className="absolute bottom-10 left-8 z-20">
+                            <div className="flex items-center gap-3 bg-white text-brand-violet px-6 py-3.5 rounded-full shadow-[0_8px_30px_rgb(0,0,0,0.12)] transition-transform hover:scale-105 cursor-default">
+                                <CheckCircle2 className="w-6 h-6 text-brand-cyan fill-brand-cyan/10" />
+                                <div className="text-left flex flex-col">
+                                    <span className="text-sm font-extrabold uppercase tracking-wider leading-none mb-0.5">
+                                        {t.about.availableStatus}
+                                    </span>
+                                    <span className="text-[10px] font-bold text-gray-500 font-sans">
+                                        {t.about.timezoneCaption}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
                     </motion.div>
                 </div>
             </div>

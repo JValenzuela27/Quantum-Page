@@ -55,7 +55,7 @@ const Contact = () => {
                                 </div>
                                 <div>
                                     <p className="text-sm text-gray-500 dark:text-gray-400">{t.contact.info.email}</p>
-                                    <a href="mailto:hola@quantumsolutions.hn" className="font-medium text-brand-violet dark:text-white hover:text-brand-cyan transition-colors">hola@quantumsolutions.hn</a>
+                                    <a href="mailto:hola@quantumsolutions.hn" className="font-medium text-brand-violet dark:text-white hover:text-brand-cyan transition-colors">quantumsolutions@gmail.com</a>
                                 </div>
                             </div>
 
@@ -65,7 +65,7 @@ const Contact = () => {
                                 </div>
                                 <div>
                                     <p className="text-sm text-gray-500 dark:text-gray-400">{t.contact.info.location}</p>
-                                    <p className="font-medium text-brand-violet dark:text-white">Tegucigalpa, Honduras (GMT-6)</p>
+                                    <p className="font-medium text-brand-violet dark:text-white">Comayagua, Honduras (GMT-6)</p>
                                 </div>
                             </div>
 
@@ -75,7 +75,7 @@ const Contact = () => {
                                 </div>
                                 <div>
                                     <p className="text-sm text-gray-500 dark:text-gray-400">{t.contact.info.phone}</p>
-                                    <a href="#" className="font-medium text-brand-violet dark:text-white hover:text-green-500 transition-colors">+504 9999-9999</a>
+                                    <a href="#" className="font-medium text-brand-violet dark:text-white hover:text-green-500 transition-colors">+504 3164-0095</a>
                                 </div>
                             </div>
                         </motion.div>

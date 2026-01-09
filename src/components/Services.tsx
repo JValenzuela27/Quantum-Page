@@ -1,8 +1,8 @@
 "use client";
 
-import { Code, Smartphone, Users, ArrowUpRight } from "lucide-react";
+import { Code, Smartphone, Bot } from "lucide-react";
 import { motion, Variants } from "framer-motion";
-import { useLanguage } from "@/context/LanguageContext"; // <--- Importar
+import { useLanguage } from "@/context/LanguageContext";
 
 const containerVariants: Variants = {
     hidden: { opacity: 0 },
@@ -22,13 +22,12 @@ const cardVariants: Variants = {
 };
 
 const Services = () => {
-    const { t } = useLanguage(); // <--- Hook
+    const { t } = useLanguage();
 
-    // Mapeamos iconos manualmente porque no vienen en el JSON de traducción
     const icons = [
         <Code key="web" className="w-10 h-10 text-brand-cyan" />,
         <Smartphone key="mobile" className="w-10 h-10 text-brand-purple" />,
-        <Users key="staff" className="w-10 h-10 text-brand-blue dark:text-white" />
+        <Bot key="automation" className="w-10 h-10 text-brand-blue dark:text-white" />
     ];
 
     return (
@@ -58,15 +57,14 @@ const Services = () => {
                     viewport={{ once: true, margin: "-100px" }}
                     className="grid grid-cols-1 md:grid-cols-3 gap-8"
                 >
-                    {/* Usamos t.services.cards para iterar */}
                     {t.services.cards.map((service, index) => (
                         <motion.div
                             key={index}
                             variants={cardVariants}
                             whileHover={{ y: -10 }}
                             className="group relative p-8 rounded-2xl transition-all duration-300 flex flex-col h-full
-                bg-white border border-gray-200 shadow-xl
-                dark:bg-white/5 dark:border-white/10 dark:shadow-none"
+                            bg-white border border-gray-200 shadow-xl
+                            dark:bg-white/5 dark:border-white/10 dark:shadow-none"
                         >
                             <div className="mb-6 p-4 rounded-xl w-fit transition-colors bg-brand-blue/10 dark:bg-brand-blue/30 group-hover:bg-brand-cyan/20">
                                 {icons[index]}
@@ -80,9 +78,8 @@ const Services = () => {
                                 {service.desc}
                             </p>
 
-                            <div className="flex items-center text-sm font-bold text-brand-cyan opacity-0 -translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">
-                                {t.services.ctaCard} <ArrowUpRight className="ml-2 w-4 h-4" />
-                            </div>
+                            {/* Aquí ya no hay botón, por lo que no buscará 'ctaCard' */}
+
                         </motion.div>
                     ))}
                 </motion.div>

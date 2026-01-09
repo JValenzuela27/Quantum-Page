@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Roboto_Serif, Nunito } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/providers/ThemeProvider"; // Asegúrate de que esta ruta sea correcta
+import { LanguageProvider } from "@/context/LanguageContext";
 
 // 1. CONFIGURACIÓN DE FUENTES (Siempre fuera del componente)
 const robotoSerif = Roboto_Serif({
@@ -36,7 +37,10 @@ export default function RootLayout({
       >
         {/* 4. EL PROVIDER ENVUELVE TODO EL CONTENIDO */}
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-          {children}
+          <LanguageProvider>
+            {children}
+          </LanguageProvider>
+
         </ThemeProvider>
       </body>
     </html>

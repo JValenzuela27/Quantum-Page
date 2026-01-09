@@ -6,12 +6,18 @@ import Image from "next/image";
 import { Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ThemeToggle } from "./ThemeToggle";
+import { LanguageToggle } from "./LanguageToggle"; // <--- NUEVO
+import { useLanguage } from "@/context/LanguageContext"; // <--- NUEVO
 
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
+    const { t } = useLanguage(); // <--- Usamos las traducciones
 
-    // NOTA: He quitado la lógica del scroll momentáneamente.
-    // Ahora el fondo será SIEMPRE visible para verificar que el cambio de color funciona.
+    const navLinks = [
+        { name: t.nav.home, href: "#inicio" },
+        { name: t.nav.services, href: "#servicios" },
+        { name: t.nav.about, href: "#nosotros" },
+    ];
 
     return (
         <nav className="fixed top-0 w-full z-50 border-b transition-colors duration-300 
@@ -26,7 +32,6 @@ const Navbar = () => {
                         <div className="relative h-10 w-10">
                             <Image src="/Logo-Quantum.png" alt="Quantum Logo" fill className="object-contain" priority />
                         </div>
-                        {/* El texto cambia: Morado en claro, Blanco en oscuro */}
                         <span className="font-serif text-xl font-bold transition-colors text-brand-violet dark:text-white hidden sm:block">
                             Quantum Solutions
                         </span>
@@ -34,14 +39,10 @@ const Navbar = () => {
 
                     {/* MENU ESCRITORIO */}
                     <div className="hidden md:block">
-                        <div className="ml-10 flex items-center space-x-6 font-sans">
-                            {[
-                                { name: "Inicio", href: "#inicio" },
-                                { name: "Servicios", href: "#servicios" },
-                                { name: "Nosotros", href: "#nosotros" }
-                            ].map((link) => (
+                        <div className="ml-10 flex items-center space-x-4 font-sans">
+                            {navLinks.map((link) => (
                                 <Link
-                                    key={link.name}
+                                    key={link.href}
                                     href={link.href}
                                     className="text-sm font-bold transition-colors duration-300 
                     text-gray-600 hover:text-brand-cyan 
@@ -51,7 +52,9 @@ const Navbar = () => {
                                 </Link>
                             ))}
 
-                            <div className="ml-2 pl-4 border-l border-gray-300 dark:border-white/20">
+                            {/* Controles: Idioma y Tema */}
+                            <div className="flex items-center gap-3 ml-4 pl-4 border-l border-gray-300 dark:border-white/20">
+                                <LanguageToggle />
                                 <ThemeToggle />
                             </div>
 
@@ -61,7 +64,7 @@ const Navbar = () => {
                   bg-brand-cyan text-white hover:bg-brand-cyan/90 
                   dark:text-brand-violet"
                             >
-                                Cotizar Proyecto
+                                {t.nav.cta}
                             </Link>
                         </div>
                     </div>
@@ -92,20 +95,33 @@ const Navbar = () => {
               bg-white border-gray-200 
               dark:bg-brand-violet dark:border-white/10"
                     >
-                        <div className="px-4 pb-6 pt-2 space-y-2">
-                            {/* Enlaces Móviles */}
-                            {["Inicio", "Servicios", "Nosotros"].map((item) => (
+                        <div className="px-4 pb-6 pt-2 space-y-4">
+                            {navLinks.map((item) => (
                                 <Link
-                                    key={item}
-                                    href={`#${item.toLowerCase()}`}
+                                    key={item.name}
+                                    href={item.href}
                                     onClick={() => setIsOpen(false)}
-                                    className="block px-3 py-3 rounded-md text-base font-bold 
+                                    className="block px-3 py-2 rounded-md text-base font-bold 
                     text-gray-800 hover:bg-gray-100 
                     dark:text-white dark:hover:bg-white/10"
                                 >
-                                    {item}
+                                    {item.name}
                                 </Link>
                             ))}
+
+                            {/* Toggle de Idioma en Móvil */}
+                            <div className="px-3">
+                                <span className="text-sm text-gray-500 mb-2 block">Idioma / Language:</span>
+                                <LanguageToggle />
+                            </div>
+
+                            <Link
+                                href="#contacto"
+                                onClick={() => setIsOpen(false)}
+                                className="block text-center w-full px-3 py-3 rounded-md text-base font-bold bg-brand-cyan text-white"
+                            >
+                                {t.nav.cta}
+                            </Link>
                         </div>
                     </motion.div>
                 )}
